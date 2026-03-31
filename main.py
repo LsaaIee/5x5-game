@@ -54,16 +54,53 @@ def run_all_experiments():
     agent_N = NoisyHeuristicAgent()
     agent_AB = AlphaBetaAgent()
 
-    # Change p2 to change the opponent
+    # Experiment against Noisy agent
     opponent = agent_N
-
     winners = []
     times = []
     moves_list = []
     nodes_list = []
 
-    print("--- Starting 20 Games vs Random Agent ---")
+    print("--- Starting 20 Games vs Noisy Agent ---")
+    for i in range(20):
+        random.seed(i)
 
+        if random.choice([True, False]):
+            agent_x = agent_AB
+            agent_o = opponent
+            ab_role = 'X'
+        else:
+            agent_x = opponent
+            agent_o = agent_AB
+            ab_role = 'O'
+
+        winner, time_taken, nodes, moves = play_single_game(agent_x, agent_o, visualize=False)
+
+        if winner == ab_role:
+            winners.append('Alpha-Beta')
+        elif winner == 'Draw':
+            winners.append('Draw')
+        else: 
+            winners.append('Opponent')
+        times.append(time_taken)
+        moves_list.append(moves)
+        nodes_list.append(nodes)
+    
+    print("--- Final Experiment Summary(vs. Noisy) ---")
+    print(f"Player X (Alpha-Beta) Wins: {winners.count('Alpha-Beta')}")
+    print(f"Player O (the opponent) Wins: {winners.count('Opponent')}")
+    print(f"Draws: {winners.count('Draw')}")
+    print(f"Average Moves: {sum(moves_list)/len(moves_list)}")
+    print(f"Average Nodes Expanded: {sum(nodes_list)/len(nodes_list)}")
+
+    # Experiment against Random agent
+    opponent = agent_R
+    winners = []
+    times = []
+    moves_list = []
+    nodes_list = []
+
+    print("\n--- Starting 20 Games vs Random Agent ---")
     for i in range(20):
         random.seed(i)
 
@@ -88,7 +125,7 @@ def run_all_experiments():
         moves_list.append(moves)
         nodes_list.append(nodes)
 
-    print("--- Final Experiment Summary ---")
+    print("--- Final Experiment Summary(vs. Random) ---")
     print(f"Player X (Alpha-Beta) Wins: {winners.count('Alpha-Beta')}")
     print(f"Player O (the opponent) Wins: {winners.count('Opponent')}")
     print(f"Draws: {winners.count('Draw')}")
